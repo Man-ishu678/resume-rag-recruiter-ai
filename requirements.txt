@@ -1,0 +1,26 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+email-validator
+
+# frontend
+streamlit
+requests
+
+# database
+sqlalchemy
+pymysql
+
+# authentication
+passlib[bcrypt]
+python-jose[cryptography]
+
+# RAG + AI
+langchain
+langchain-community
+langchain-core
+sentence-transformers
+faiss-cpu
+pypdf
+ollama
