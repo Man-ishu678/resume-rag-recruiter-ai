@@ -1,331 +1,255 @@
-```markdown
-# AI Resume RAG Recruiter Assistant
+# 🤖 AI Resume RAG Recruiter Assistant
 
-An AI-powered Resume Question Answering system that allows recruiters to upload candidate resumes and ask intelligent questions about them using Retrieval-Augmented Generation (RAG).
+> An AI-powered Resume Question Answering system for recruiters — upload a resume, ask questions, get instant answers.
 
-The system processes resume documents, converts them into embeddings, stores them in a vector database, and uses a Large Language Model to generate accurate answers based on the resume content.
-
----
-
-# Project Overview
-
-Recruiters often need to manually read resumes to find relevant information about candidates. This project automates that process by enabling recruiters to upload a resume and ask natural language questions such as:
-
-- What skills does the candidate have?
-- What projects has the candidate worked on?
-- What is the candidate’s educational background?
-
-The system retrieves relevant sections from the resume and uses an LLM to generate context-aware answers.
+[![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green?logo=fastapi)](https://fastapi.tiangolo.com)
+[![Streamlit](https://img.shields.io/badge/Streamlit-UI-red?logo=streamlit)](https://streamlit.io)
+[![LangChain](https://img.shields.io/badge/LangChain-RAG-yellow)](https://langchain.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 ---
 
-# Features
+## 📌 Overview
 
-- Resume upload (PDF format)
-- AI-powered question answering on resumes
-- Retrieval-Augmented Generation (RAG)
-- Vector similarity search using FAISS
-- Secure recruiter authentication using JWT
-- Backend API built with FastAPI
-- Interactive UI built with Streamlit
-- Local LLM inference using Ollama (Llama3)
-- Password hashing using bcrypt
-- SQL database for recruiter management
+Recruiters spend significant time manually reading through resumes to find relevant candidate information. This project automates that process using **Retrieval-Augmented Generation (RAG)** — enabling recruiters to upload a PDF resume and ask natural language questions like:
+
+- *"What programming languages does the candidate know?"*
+- *"What projects has the candidate worked on?"*
+- *"What is the candidate's educational background?"*
+
+The system retrieves the most relevant sections from the resume and uses a local LLM to generate accurate, context-aware answers.
 
 ---
 
-# System Architecture
+## ✨ Features
 
-Frontend (Streamlit UI)
-
-↓
-
-FastAPI Backend
-
-↓
-
-LangChain RAG Pipeline
-
-↓
-
-FAISS Vector Database
-
-↓
-
-Local LLM (Llama3 via Ollama)
+- 📄 **Resume Upload** — supports PDF format
+- 💬 **Natural Language Q&A** — ask anything about the resume
+- 🔍 **RAG Pipeline** — retrieval-augmented generation for accurate answers
+- ⚡ **FAISS Vector Search** — fast semantic similarity retrieval
+- 🔐 **JWT Authentication** — secure recruiter login
+- 🧠 **Local LLM** — runs fully offline using Ollama (Llama3)
+- 🖥️ **Streamlit UI** — simple and interactive frontend
+- 🛡️ **bcrypt Password Hashing** — secure credential storage
 
 ---
 
-# Tech Stack
-
-### Backend
-- FastAPI
-- SQLAlchemy
-- MySQL
-- JWT Authentication
-- Passlib (bcrypt)
-
-### AI / RAG Stack
-- LangChain
-- FAISS Vector Store
-- HuggingFace Embeddings
-- Ollama (Llama3)
-- PyPDFLoader
-
-### Frontend
-- Streamlit
-
-### Database
-- MySQL
-
----
-
-# Project Structure
+## 🏗️ System Architecture
 
 ```
+Recruiter (Browser)
+        │
+        ▼
+ Streamlit Frontend
+        │
+        ▼
+  FastAPI Backend  ←──── JWT Auth
+        │
+        ▼
+ LangChain RAG Pipeline
+        │
+   ┌────┴────┐
+   ▼         ▼
+FAISS     Ollama
+Vector    (Llama3)
+Store
+```
 
-resume-rag-recruiter-ai
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | Streamlit |
+| **Backend** | FastAPI, SQLAlchemy |
+| **Database** | MySQL |
+| **Auth** | JWT, Passlib (bcrypt) |
+| **AI / RAG** | LangChain, FAISS, HuggingFace Embeddings |
+| **LLM** | Ollama (Llama3) |
+| **Document Parsing** | PyPDFLoader |
+
+---
+
+## 📁 Project Structure
+
+```
+resume-rag-recruiter-ai/
 │
-├── backend
-│   ├── main.py
-│   ├── auth.py
-│   ├── database.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── rag_pipeline.py
+├── backend/
+│   ├── main.py            # FastAPI app & routes
+│   ├── auth.py            # JWT authentication
+│   ├── database.py        # DB connection & config
+│   ├── models.py          # SQLAlchemy models
+│   ├── schemas.py         # Pydantic schemas
+│   └── rag_pipeline.py    # LangChain RAG logic
 │
-├── frontend
-│   └── streamlit_app.py
+├── frontend/
+│   └── streamlit_app.py   # Streamlit UI
 │
-├── data
-│   └── resume.pdf
+├── data/
+│   └── resume.pdf         # Sample resume (for testing)
 │
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-
 ```
 
 ---
 
-# How the System Works
+## ⚙️ How It Works
 
-### Step 1: Resume Upload
-The recruiter uploads a PDF resume through the Streamlit interface.
+```
+Upload PDF  →  Split into Chunks  →  Generate Embeddings
+                                              │
+                                              ▼
+                                      Store in FAISS
+                                              │
+                              Ask Question ───┘
+                                              │
+                                     Retrieve Top Chunks
+                                              │
+                                       Send to Llama3
+                                              │
+                                      Get AI Answer ✅
+```
 
-### Step 2: Document Processing
-The resume is loaded and split into smaller chunks using LangChain's text splitter.
-
-### Step 3: Embedding Generation
-Each chunk is converted into vector embeddings using a HuggingFace embedding model.
-
-### Step 4: Vector Storage
-The embeddings are stored in a FAISS vector database for fast retrieval.
-
-### Step 5: Question Answering
-When a recruiter asks a question, the system retrieves the most relevant chunks from the resume and sends them to the LLM.
-
-### Step 6: AI Response
-The LLM generates an answer based on the retrieved context.
+1. **Upload** — Recruiter uploads a PDF resume via the Streamlit UI
+2. **Chunk** — Resume is split into smaller text chunks using LangChain's text splitter
+3. **Embed** — Each chunk is converted into a vector embedding via HuggingFace
+4. **Store** — Embeddings are saved to a FAISS vector store
+5. **Query** — Recruiter asks a question; relevant chunks are retrieved
+6. **Answer** — Llama3 generates a natural language answer from the context
 
 ---
 
-# Installation Guide
+## 🚀 Installation & Setup
 
-## 1. Clone the Repository
+### Prerequisites
 
-```
+- Python 3.10+
+- MySQL
+- [Ollama](https://ollama.com) installed locally
+- Node.js (optional, for any frontend tooling)
 
-git clone [https://github.com/YOUR_USERNAME/resume-rag-recruiter-ai.git](https://github.com/YOUR_USERNAME/resume-rag-recruiter-ai.git)
+---
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/resume-rag-recruiter-ai.git
 cd resume-rag-recruiter-ai
-
 ```
 
----
+### 2. Create a Virtual Environment
 
-# 2. Create Virtual Environment
-
-```
-
+```bash
 python -m venv venv
 
-```
-
-Activate environment
-
-Mac / Linux
-
-```
-
+# Mac / Linux
 source venv/bin/activate
 
-```
-
-Windows
-
-```
-
+# Windows
 venv\Scripts\activate
-
 ```
 
----
+### 3. Install Dependencies
 
-# 3. Install Dependencies
-
-```
-
+```bash
 pip install -r requirements.txt
-
 ```
 
----
-
-# 4. Setup Database
+### 4. Configure the Database
 
 Create a MySQL database:
 
-```
-
+```sql
 CREATE DATABASE GenAI;
-
 ```
 
-Update database credentials in:
+Then update your credentials in `backend/database.py`:
 
-```
-
-backend/database.py
-
-```
-
-Example:
-
-```
-
+```python
 USERNAME = "root"
 PASSWORD = "yourpassword"
 HOST = "localhost"
 PORT = "3306"
 DATABASE = "GenAI"
-
 ```
 
----
+### 5. Start Ollama + Pull Llama3
 
-# 5. Install and Run Ollama
-
-Download Ollama:
-
-https://ollama.com
-
-Run the LLM:
-
-```
-
+```bash
 ollama run llama3
-
 ```
 
----
+### 6. Start the FastAPI Backend
 
-# 6. Start the FastAPI Server
-
-```
-
+```bash
 uvicorn backend.main:app --reload
-
 ```
 
-Server runs at:
+- API runs at: `http://127.0.0.1:8000`
+- Swagger docs: `http://127.0.0.1:8000/docs`
 
-```
+### 7. Launch the Streamlit Frontend
 
-[http://127.0.0.1:8000](http://127.0.0.1:8000)
-
-```
-
-You can view API docs at:
-
-```
-
-[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-
-```
-
----
-
-# 7. Run the Streamlit Frontend
-
-```
-
+```bash
 streamlit run frontend/streamlit_app.py
-
 ```
 
 ---
 
-# Usage
+## 💡 Usage
 
-1. Register a recruiter account
-2. Login using credentials
-3. Upload a candidate resume
-4. Ask questions about the resume
+1. **Register** a recruiter account
+2. **Login** with your credentials
+3. **Upload** a candidate's PDF resume
+4. **Ask questions** in natural language
 
-Example questions:
-
+**Example questions:**
 ```
-
 What programming languages does the candidate know?
 What projects has the candidate completed?
-What is the candidate’s education?
-What tools does the candidate use?
-
-```
-
-The AI assistant will return answers extracted from the resume.
-
----
-
-# Example Workflow
-
-Upload Resume → Generate Embeddings → Store in FAISS → Ask Question → Retrieve Context → LLM Generates Answer
-
----
-
-# Security Features
-
-- JWT based authentication
-- Password hashing using bcrypt
-- Protected API endpoints
-- Secure user validation
-
----
-
-# Future Improvements
-
-- Support multiple resumes
-- Resume ranking system for recruiters
-- Chat history storage
-- Cloud deployment (AWS/GCP)
-- PostgreSQL + pgvector
-- Docker containerization
-- Multi-user vector databases
-
----
-
-# Author
-
-Manish Kumar  
-BTech Computer Science (AI & ML)
-
-Aspiring Data Scientist | AI Engineer | GenAI Developer
-
----
-
-# License
-
-This project is open-source and available under the MIT License.
+What is the candidate's educational background?
+What tools and frameworks does the candidate use?
+Does the candidate have any leadership experience?
 ```
 
 ---
+
+## 🔐 Security
+
+| Feature | Implementation |
+|---|---|
+| Authentication | JWT (JSON Web Tokens) |
+| Password Storage | bcrypt hashing via Passlib |
+| API Protection | Protected endpoints with token validation |
+| User Validation | Secure login flow |
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Support multiple resumes per session
+- [ ] Resume ranking system for recruiters
+- [ ] Chat history persistence
+- [ ] PostgreSQL + pgvector migration
+- [ ] Docker containerization
+- [ ] Cloud deployment (AWS / GCP)
+- [ ] Multi-user vector database support
+
+---
+
+## 👤 Author
+
+**Manish Kumar**  
+BTech Computer Science — AI & ML  
+*Aspiring Data Scientist | AI Engineer | GenAI Developer*
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
